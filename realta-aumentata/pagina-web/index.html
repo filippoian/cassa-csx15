@@ -35,13 +35,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #2b6fd6;outline-offse
 <div id="scena"><div id="carica" role="status">Carico il modello…</div><div id="viste" hidden></div><div id="pezzo" hidden aria-live="polite"></div></div>
 <div class="info"><div>
 <div class="seg" id="modi" role="group" aria-label="Cosa mostrare"></div>
+<button id="ar" type="button" hidden>Vedi nella tua stanza</button>
 <div class="riga"><button class="tg" id="rx" type="button" aria-pressed="false">Raggi X</button><button class="tg" id="gr" type="button" aria-pressed="true">Griglia</button></div>
 <div id="raggi" hidden>
 <label>Taglio <input type="range" id="tg" min="0" max="100" step="0.5" value="50"></label>
 <div class="seg" id="assi" role="group" aria-label="Direzione del taglio"></div>
 <button class="tg" id="ve" type="button" aria-pressed="false">Legno trasparente</button>
 </div>
-<button id="ar" type="button" hidden>Vedi nella tua stanza</button>
 <p id="nota"></p>
 </div></div>
 <script src="visore-v3.js"></script>
@@ -53,7 +53,7 @@ let V=null,modo='completa',rx=false,asse='x';
 const preme=(b,v)=>b.setAttribute('aria-pressed',v?'true':'false'),seg=(id,L,f)=>{for(const[k,t]of L){const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.k=k;b.addEventListener('click',()=>f(k));$(id).append(b)}};
 const segna=(id,k)=>{for(const b of $(id).children)preme(b,b.dataset.k===k)};
 // realtà aumentata: visore di sistema del telefono
-const a0=document.createElement('a'),IOS=!!(a0.relList&&a0.relList.supports&&a0.relList.supports('ar')),ANDROID=/android/i.test(navigator.userAgent);
+const UA=navigator.userAgent,a0=document.createElement('a'),TOCCO=navigator.maxTouchPoints>1,IOS=/iPad|iPhone|iPod/.test(UA)||(/Mac/.test(navigator.platform)&&TOCCO)||!!(a0.relList&&a0.relList.supports&&a0.relList.supports('ar')),ANDROID=!IOS&&(/android/i.test(UA)||(TOCCO&&/linux/i.test(navigator.platform)&&matchMedia('(pointer:coarse)').matches));
 const file=()=>rx&&modo==='completa'&&+$('tg').value>0?'taglio':modo;
 function apriAR(){const f=file();if(IOS){const a=document.createElement('a'),i=document.createElement('img');a.rel='ar';a.href=new URL(f+'-v3.usdz',location.href)+'#allowsContentScaling=0';a.append(i);a.style.display='none';document.body.append(a);a.click();setTimeout(()=>a.remove(),1000)}
   else{const g=new URL(f+'-v3.glb',location.href).href;location.href='intent://arvr.google.com/scene-viewer/1.2?file='+encodeURIComponent(g)+'&mode=ar_preferred&resizable=false&title='+encodeURIComponent('Cassa CSX15')+'#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(location.href)+';end;'}}
