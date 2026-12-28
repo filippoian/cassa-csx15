@@ -1,0 +1,27 @@
+Oggetto: preventivo per taglio di una cassa acustica in multistrato di betulla
+
+Buongiorno,
+
+vorrei un preventivo per i pezzi di una cassa acustica, un solo esemplare, in multistrato di betulla da 18 mm (più due mensole da 12 mm). L'ingombro finito è 490 x 613 x 577 mm.
+
+Sono 11 pezzi più una mensola di riserva. La difficoltà principale è nei bordi inclinati a circa 22,3 e 22,5 gradi: gli otto pezzi del guscio devono chiudersi ad anello, quindi servono circa 0,2 gradi di precisione.
+
+Vi chiedo un prezzo separato per:
+1. taglio dei pezzi con i bordi inclinati;
+2. fori, dopo la mia conferma delle misure sui componenti reali;
+3. incollaggio del guscio con lo schienale;
+4. stondatura degli spigoli (raggio 80 e raggio 10), in un secondo momento.
+
+Mi servirebbe anche sapere:
+- se il legno è compreso o devo portarlo io, e il suo spessore reale;
+- se lavorate da file DXF, da STEP o da sagome su carta;
+- se riuscite a garantire la precisione degli angoli;
+- i tempi di consegna.
+
+Allego la scheda tecnica con disegni e misure, i file DXF e STEP e le sagome in scala 1:1.
+La cassa sarà rivestita in moquette, quindi l'aspetto della superficie non è importante.
+
+Vi chiedo di non iniziare il taglio prima della mia conferma.
+
+Grazie,
+[nome e telefono]

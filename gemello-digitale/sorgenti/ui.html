@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cassa CSX15: gemello digitale</title><link rel="icon" href="data:,">
+<style>
+:root{--sf:#fff;--bg:#f9f9f9;--t1:#191919;--t2:#666;--s1:#257de0;--s2:#f47230;--gr:#e7e7e7;--ax:#c2c2c2;--ref:#8c8c8c;--ok:#0aac23;--wa:#fbb315;--cr:#dc3c3d;--wash:#257de022;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--sf:#191919;--bg:#0b0b0b;--t1:#efefef;--t2:#9c9c9c;--s1:#338ced;--s2:#e76624;--gr:#303030;--ax:#474747;--ref:#8c8c8c;--wash:#338ced30;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--t1);background:var(--bg)}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 20px;background:var(--sf);border-bottom:1px solid var(--gr)}h1{font-size:18px;margin:0;margin-right:auto}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}
+button,.file{font:inherit;font-size:14px;min-height:36px;padding:6px 12px;border:1px solid var(--ax);border-radius:8px;background:var(--sf);color:var(--t1);cursor:pointer;display:inline-flex;align-items:center}button:disabled{opacity:.45;cursor:default}button.p{background:var(--s1);border-color:var(--s1);color:#fff}.file input{position:absolute;opacity:0;width:1px;height:1px}button:focus-visible,.file:focus-within,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;padding:20px;max-width:1500px;margin:auto}
+#ctl{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;background:var(--sf);border:1px solid var(--gr);border-radius:10px;padding:4px 16px}
+details{border-bottom:1px solid var(--gr);padding:10px 0}details:last-child{border:0}summary{font-weight:600;cursor:pointer}
+.c{margin:10px 0}.c label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.c input[type=number]{width:78px}.c input[type=range]{width:100%;margin:4px 0 0;accent-color:var(--s1)}.c.mod label span{font-weight:600}
+input[type=number],select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--ax);border-radius:6px;background:var(--sf);color:var(--t1);text-align:right;font-variant-numeric:tabular-nums}
+.u{color:var(--t2);font-size:12px;width:30px}.card{background:var(--sf);border:1px solid var(--gr);border-radius:10px;padding:14px 16px;min-width:0}
+#esito{margin-bottom:16px}#esito ul{margin:6px 0 0;padding-left:20px}.st{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}.st i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px/1 Arial}
+#num{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin-bottom:16px}#num div span{display:block;font-size:13px;color:var(--t2)}#num b{font-size:21px;font-weight:600}#num em{font-style:normal;font-size:12.5px;color:var(--t2);display:block}
+#gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:16px}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--t2);min-height:20px}.lg span::before{content:"";display:inline-block;width:16px;height:0;border-top:2.5px solid var(--k);margin-right:5px;vertical-align:middle}.lg span.b::before{height:9px;border:0;background:var(--k)}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--t2);font-size:11.5px}.ch{position:relative}.tip{position:absolute;pointer-events:none;background:var(--sf);border:1px solid var(--ax);border-radius:6px;padding:6px 9px;font-size:12.5px;white-space:nowrap;display:none;z-index:2}.tip b{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th{font-weight:600;font-size:13px;color:var(--t2)}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--gr)}th:first-child,td:first-child{text-align:left}tr.me td{font-weight:600}.sc{overflow-x:auto}
+section{margin-top:20px}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}.n{color:var(--t2);font-size:13.5px;margin:6px 0}.fr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:10px 0;font-size:14px}.fr input{width:92px}.bt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ris{padding:10px 12px;background:var(--bg);border-radius:8px;font-size:14px;margin:10px 0}.ris:empty{display:none}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px}#ctl{position:static;max-height:none;order:2}#gr,.g2{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>Cassa CSX15: gemello digitale</h1><button id="reset">Torna al progetto</button><button id="salva">Salva configurazione</button><label class="file">Apri<input type="file" id="apri" accept=".json"></label></header>
+<main><aside id="ctl" aria-label="Parametri"></aside><div>
+<div class="card" id="esito" aria-live="polite"></div>
+<div class="card" id="num"></div>
+<div id="gr"></div>
+<section class="card"><h2>Se cambiassi solo una cosa</h2><p class="n">Tutto il resto resta come nei cursori a sinistra. In grassetto la configurazione attuale. I massimi sono in dB a 1 metro.</p><div class="g2"><div class="sc" id="tv"></div><div class="sc" id="tm"></div></div></section>
+<section class="g2" id="mis"><div class="card"><h2>Ho misurato l'altoparlante</h2><p class="n">Fuori dalla cassa, sospeso o in piedi e lontano da pareti. Prima normale, poi con una massa nota fissata al cono (30-50 g di stucco adesivo, attorno al centro).</p>
+<div class="bt"><label class="file">File senza massa<input type="file" id="fa" accept=".txt,.csv,.zma,.frd"></label><label class="file">File con massa<input type="file" id="fb" accept=".txt,.csv,.zma,.frd"></label></div>
+<div class="fr" id="fm"></div><div class="ris" id="rm" aria-live="polite"></div><button class="p" id="usa" disabled>Usa questi valori nel gemello</button></div>
+<div class="card"><h2>Ho misurato la cassa montata</h2><p class="n">Cassa chiusa e sigillata, con maniglie, guarnizioni e fonoassorbente. Serve la frequenza del minimo di impedenza tra i due picchi.</p>
+<div class="bt"><label class="file">File impedenza della cassa<input type="file" id="fc" accept=".txt,.csv,.zma,.frd"></label></div>
+<div class="fr" id="fk"></div><div class="ris" id="rk" aria-live="polite"></div><button class="p" id="usak" disabled>Calibra il gemello su questa misura</button></div></section>
+<section class="card"><details><summary>Tabella dei valori</summary><div class="sc" id="tab"></div></details>
+<details><summary>Quanto fidarsi</summary><ul class="n"><li>I bassi, fino a circa 200-300 Hz, sono calcolati con lo stesso modello del progetto. Una correzione ricavata dalla simulazione 3D fa coincidere la configurazione di partenza con il PDF.</li><li>La correzione vale per questa forma. Allontanandosi molto da 73 litri o da 233 mm di mensola i numeri diventano indicativi.</li><li>Sopra i 300 Hz contano forma interna, fonoassorbente e acuti: qui non sono calcolati. In particolare, con la mensola fuori da circa 230-250 mm aumentano le irregolarità tra 300 e 700 Hz.</li><li>Il livello massimo è per toni singoli, a 1 metro. Con la musica il livello medio è più basso.</li><li>Tutto gira su questo computer: nessun dato viene inviato.</li></ul></details></section>
+</div></main>
+<script>
+/*MODELLO*/
+</script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),n=(v,d=1)=>isFinite(v)?v.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d}):"non calcolabile",el=(t,a={},...k)=>{const e=document.createElement(t);for(const q in a)q==="class"?e.className=a[q]:e.setAttribute(q,a[q]);e.append(...k);return e};
+const CT=[["Cassa",1,[["vol","Volume netto","L",45,110,1],["mens","Lunghezza mensola","mm",150,320,1]]],
+["Amplificatore",1,[["Vamp","Tensione massima (limitatore)","V",8,60,.5],["tc","Riscaldamento bobina","°C",0,150,5]]],
+["Filtri DSP",0,[["hp","Passa-alto","Hz",0,70,1],["g1","Livello a 51 Hz","dB",-3,6,.5],["g2","Livello a 130 Hz","dB",-10,3,.5],["g3","Livello a 350 Hz","dB",-8,3,.5]]],
+["Altoparlante",0,[["Fs","Risonanza Fs","Hz",40,75,.1],["Re","Resistenza Re","Ω",4,8,.01],["Mms","Massa mobile Mms","g",60,130,.1],["Bl","Forza Bl","T·m",11,26,.01],["Qms","Q meccanico Qms","",2,12,.01],["Sd","Superficie cono Sd","cm²",800,950,1],["Le","Induttanza Le","mH",.2,2.5,.01],["Xmax","Corsa Xmax","mm",2,8,.1]]]];
+let P={...BASE},K=1,MIS=false,CURVA=null,senza=false;const RIF=calcola(BASE),SR=sintesi(RIF,BASE);
+const ctl=$("ctl"),IN={};
+for(const[t,open,L]of CT){const d=el("details",open?{open:""}:{});d.append(el("summary",{},t));for(const[k,l,u,a,b,s]of L){const num=el("input",{type:"number",min:a,max:b,step:s,id:"n_"+k}),r=el("input",{type:"range",min:a,max:b,step:s,"aria-label":l}),w=el("div",{class:"c"},el("label",{for:"n_"+k},el("span",{},l),el("span",{style:"display:flex;gap:6px;align-items:center"},num,el("span",{class:"u"},u))),r);
+  num.addEventListener("change",()=>{let v=num.valueAsNumber;if(!isFinite(v))v=P[k];P[k]=Math.min(b,Math.max(a,v));agg()});r.addEventListener("input",()=>{P[k]=+r.value;agg()});IN[k]={num,r,w,s};d.append(w)}
+  if(t==="Altoparlante"){const s=el("select",{id:"orig"},el("option",{value:"0"},"dalla scheda"),el("option",{value:"1"},"misurati"));s.addEventListener("change",()=>{MIS=s.value==="1";agg()});d.append(el("div",{class:"c"},el("label",{for:"orig"},"Origine dei dati",s)))}ctl.append(d)}
+// casuali fissi: la fascia non tremola
+const RND=(()=>{let s=7;const u=()=>(s=(s*16807)%2147483647)/2147483647;return Array.from({length:120},()=>Array.from({length:7},()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u())))})(),FB=griglia(25,300,45);
+function fascia(){const q=MIS?[.015,.03,.03,.01,.015,.015,.02]:[.07,.04,.04,.03,.015,.015,.03],R=RND.map(z=>{const p={...P,Fs:P.Fs*(1+z[0]*q[0]),Mms:P.Mms*(1+z[1]*q[1]),Bl:P.Bl*(1+z[2]*q[2]),Re:P.Re*(1+z[3]*q[3]),Sd:P.Sd*(1+z[4]*q[4])},d=driver(p),Vb=P.vol*VEQ*(1+z[5]*q[5]),Fb=accordo(P.vol,P.mens,K)*(1+z[6]*q[6]);return FB.map(f=>punto(d,f,Vb,Fb,2.83,P.tc,1).spl+corr(f)+(senza?0:20*Math.log10(filtri(f,P))))});return FB.map((_,i)=>{const c=R.map(r=>r[i]).sort((a,b)=>a-b);return[c[6],c[113]]})}
+const TK=[25,30,40,50,70,100,150,200,300];
+function grafico(id,titolo,ser,o){let c=$(id);if(!c){c=el("div",{class:"card",id});c.append(el("h3",{},titolo),el("div",{class:"lg"}),el("div",{class:"ch"}));$("gr").append(c)}
+  const lg=c.querySelector(".lg"),ch=c.querySelector(".ch"),W=520,H=250,l=44,r=12,t=10,b=34;lg.replaceChildren();for(const s of ser)lg.append(el("span",{style:"--k:"+s.c},s.n));if(o.band)lg.append(el("span",{class:"b",style:"--k:var(--wash)"},"incertezza (9 casi su 10)"));if(o.extra)lg.append(o.extra);
+  const X=f=>l+(W-l-r)*Math.log(f/25)/Math.log(12),Y=v=>t+(H-t-b)*(1-(v-o.a)/(o.b-o.a)),NS="http://www.w3.org/2000/svg",S=(g,a,x)=>{const e=document.createElementNS(NS,g);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e},sv=S("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":titolo,tabindex:0});
+  const cid="cp_"+id,df=S("defs",{}),cp=S("clipPath",{id:cid});cp.append(S("rect",{x:l,y:t,width:W-l-r,height:H-t-b}));df.append(cp);sv.append(df);
+  for(let v=o.a;v<=o.b+1e-9;v+=o.s){sv.append(S("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:"var(--gr)"}),S("text",{x:l-6,y:Y(v)+4,"text-anchor":"end"},n(v,0)))}
+  for(const f of TK)sv.append(S("text",{x:X(f),y:H-b+16,"text-anchor":"middle"},f));sv.append(S("line",{x1:l,x2:W-r,y1:H-b,y2:H-b,stroke:"var(--ax)"}),S("text",{x:W-r,y:H-3,"text-anchor":"end"},"Hz"),S("text",{x:0,y:H-3},o.u));
+  const g=S("g",{"clip-path":`url(#${cid})`});if(o.band)g.append(S("path",{d:"M"+FB.map((f,i)=>X(f)+","+Y(o.band[i][1])).join("L")+"L"+FB.map((f,i)=>X(f)+","+Y(o.band[i][0])).reverse().join("L")+"Z",fill:"var(--wash)"}));
+  if(o.lim)g.append(S("line",{x1:l,x2:W-r,y1:Y(o.lim),y2:Y(o.lim),stroke:"var(--cr)","stroke-dasharray":"5 4"}));
+  for(const s of ser){const q=s.F.map((f,i)=>[f,s.Y[i]]).filter(q=>q[0]>=24&&q[0]<=310);g.append(S("path",{d:"M"+q.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join("L"),fill:"none",stroke:s.c,"stroke-width":s.w||2,"stroke-linejoin":"round"}))}sv.append(g);
+  if(o.lim)sv.append(S("text",{x:W-r-2,y:Y(o.lim)-5,"text-anchor":"end"},o.lt));
+  const hl=S("line",{y1:t,y2:H-b,stroke:"var(--ax)",visibility:"hidden"});sv.append(hl);const tip=el("div",{class:"tip"});let hf=50;
+  const mostra=f=>{hf=f=Math.min(300,Math.max(25,f));hl.setAttribute("x1",X(f));hl.setAttribute("x2",X(f));hl.setAttribute("visibility","visible");tip.replaceChildren(el("div",{},n(f,0)+" Hz"));for(const s of ser)tip.append(el("div",{},el("b",{},n(interp(f,s.F,s.Y),1)+" "+o.u),"  "+s.n));tip.style.display="block";const px=X(f)/W*ch.clientWidth;tip.style.left=(px>ch.clientWidth*.55?px-tip.offsetWidth-10:px+10)+"px";tip.style.top="12px"},via=()=>{tip.style.display="none";hl.setAttribute("visibility","hidden")};
+  sv.addEventListener("pointermove",e=>{const q=sv.getBoundingClientRect();mostra(25*12**(((e.clientX-q.left)/q.width*W-l)/(W-l-r)))});sv.addEventListener("pointerleave",via);sv.addEventListener("focus",()=>mostra(hf));sv.addEventListener("blur",via);sv.addEventListener("keydown",e=>{const m={ArrowRight:1.04,ArrowLeft:1/1.04}[e.key];if(m){e.preventDefault();mostra(hf*m)}});ch.replaceChildren(sv,tip)}
+function tabella(id,h,R,me){const t=el("table"),a=el("tr");h.forEach(x=>a.append(el("th",{scope:"col"},x)));t.append(a);for(const r of R){const q=el("tr",r[0]===me?{class:"me"}:{});r.forEach(x=>q.append(el("td",{},x)));t.append(q)}$(id).replaceChildren(t)}
+const rapido=p=>{const F=griglia(30,300,70),d=driver(p),Vb=p.vol*VEQ,Fb=accordo(p.vol,p.mens,K),Y=F.map(f=>punto(d,f,Vb,Fb,2.83,p.tc,2).spl+corr(f)+20*Math.log10(filtri(f,p))),m=media(F,Y,70,280)-1.05,mx=f=>massimo(d,f,Vb,Fb,p.Vamp,p.tc).spl;return{fb:Fb,f6:sotto(F,Y,m,6),m50:mx(50),m60:mx(60),m80:mx(80)}};
+function volPari(){let a=45,b=130;const g=v=>rapido({...P,vol:v,mens:mensPer(v,50,K)}).m60-SR.m60;if(g(a)>0)return -1;if(g(b)<0)return 1e3;for(let i=0;i<9;i++){const m=(a+b)/2;g(m)>0?b=m:a=m}return(a+b)/2}
+let raf=0;function agg(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;disegna()})}
+let tl=0;function disegna(){
+  for(const k in IN){const q=IN[k],v=+P[k].toFixed(2);if(document.activeElement!==q.num||q.num.valueAsNumber!==v)q.num.value=v;q.r.value=v;q.w.classList.toggle("mod",Math.abs(P[k]-BASE[k])>1e-6)}$("orig").value=MIS?"1":"0";
+  const o=calcola(P,FQ,K),s=sintesi(o,P),blu="var(--s1)",gri="var(--ref)",A="Ora",B="Progetto 4.2",sr=(y,r)=>[{n:B,c:gri,F:RIF.F,Y:r,w:1.6},{n:A,c:blu,F:o.F,Y:y,w:2.4}];
+  const cb=el("label",{style:"margin-left:auto"}),ck=el("input",{type:"checkbox"});ck.checked=senza;ck.addEventListener("change",()=>{senza=ck.checked;agg()});cb.append(ck," senza filtri");
+  grafico("g1","Risposta a 2,83 V, 1 m",senza?sr(o.nudo,RIF.nudo):sr(o.filt,RIF.filt),{a:75,b:105,s:5,u:"dB",band:fascia(),extra:cb});
+  const top=Math.max(125,Math.ceil(Math.max(...o.max)/5)*5);grafico("g2","Livello massimo a 1 m, tono singolo",sr(o.max,RIF.max),{a:top-30,b:top,s:5,u:"dB"});
+  const xt=Math.max(6,Math.ceil(Math.max(P.Xmax,Math.min(16,s.xm))*1.25));grafico("g3","Corsa del cono alla tensione massima",sr(o.x,RIF.x),{a:0,b:xt,s:xt>10?4:xt>7?2:1,u:"mm",lim:P.Xmax,lt:"limite "+n(P.Xmax,1)+" mm"});
+  const zs=sr(o.Z,RIF.Z);if(CURVA)zs.push({n:"Misura",c:"var(--s2)",F:CURVA.map(q=>q[0]),Y:CURVA.map(q=>q[1])});const zt=Math.ceil(Math.max(50,...o.Z,...(CURVA||[]).filter(q=>q[0]>25&&q[0]<300).map(q=>q[1]))/20)*20;grafico("g4","Impedenza",zs,{a:0,b:zt,s:zt>100?40:20,u:"Ω"});
+  const N=[["Accordo",n(s.fb)+" Hz",n(SR.fb)+" Hz"],["−3 dB con filtri",n(s.f3)+" Hz",n(SR.f3)+" Hz"],["−6 dB con filtri",n(s.f6)+" Hz",n(SR.f6)+" Hz"],["Massimo a 50 Hz",n(s.m50)+" dB",n(SR.m50)+" dB"],["Massimo a 60 Hz",n(s.m60)+" dB",n(SR.m60)+" dB"],["Massimo a 100 Hz",n(s.m100)+" dB",n(SR.m100)+" dB"],["Aria nel condotto",n(s.um)+" m/s",n(SR.um)+" m/s"],["Tensione limite del cono",n(s.Vl)+" V",n(SR.Vl)+" V"],["Impedenza minima",n(s.Zm)+" Ω",n(SR.Zm)+" Ω"],["Qts",n(s.Qts,2),n(SR.Qts,2)]];
+  $("num").replaceChildren(...N.map(([a,b,c])=>el("div",{},el("span",{},a),el("b",{},b),el("em",{},"progetto "+c))));
+  // esito
+  let g=0;const M=[],av=(l,t)=>{g=Math.max(g,l);M.push(t)},dm=s.m60-SR.m60,gobba=Math.max(...o.filt.filter((_,i)=>o.F[i]>42&&o.F[i]<130))-(s.liv+1.05);
+  if(P.Vamp>s.Vl+.5)av(P.Vamp>s.Vl*1.25?2:1,`A ${n(P.Vamp)} V il cono supera la corsa vicino a ${n(s.fl,0)} Hz. Imposta il limitatore a ${n(Math.floor(s.Vl*2)/2)} V.`);
+  if(s.um>17)av(2,`L'aria nel condotto arriva a ${n(s.um,0)} m/s: il soffio si sentirebbe.`);else if(s.um>12)av(1,`L'aria nel condotto arriva a ${n(s.um,0)} m/s: possibile soffio ai volumi massimi.`);
+  if(!P.hp)av(1,"Senza passa-alto il cono non è protetto sotto l'accordo.");
+  if(s.fb<47.5||s.fb>52.5){const m=mensPer(P.vol,50,K);av(s.fb<44||s.fb>57?2:1,`L'accordo è a ${n(s.fb)} Hz invece di 50. `+(m>300?"Con così poco volume non basta allungare la mensola: serve una cassa più grande.":m<170?"Con così tanto volume la mensola diventerebbe troppo corta: conviene ridurre il volume.":`Con questo volume serve una mensola di circa ${n(m,0)} mm.`))}
+  if(dm<-1){const v=P.Vamp<SR.Vl-3&&P.Vamp<BASE.Vamp-.5?null:volPari();av(dm<-3&&v!==null?2:1,`A 60 Hz si perdono ${n(-dm)} dB rispetto al progetto.`+(v===null?" Dipende soprattutto dalla tensione disponibile.":v>110?" Per recuperarli non basta aumentare il volume entro 110 litri.":` Per recuperarli servirebbero circa ${n(v,0)} litri netti, con la mensola da ${n(mensPer(v,50,K),0)} mm.`))}
+  if(gobba>2)av(gobba>4?2:1,`I bassi hanno una gobba di ${n(gobba)} dB: abbassa il filtro a 51 o a 130 Hz.`);
+  if(s.f6>SR.f6+4)av(1,`I bassi si fermano prima: −6 dB a ${n(s.f6,0)} Hz invece di ${n(SR.f6,0)}.`);
+  if(s.Zm<5)av(1,`Impedenza minima di ${n(s.Zm)} Ω: controlla che l'amplificatore la regga.`);
+  if((P.mens<222||P.mens>258)&&!(s.fb<47.5||s.fb>52.5))av(1,"L'accordo è giusto, ma la mensola è fuori da 222-258 mm: le irregolarità tra 300 e 700 Hz aumentano. Va ricontrollato con la simulazione 3D.");
+  const uguale=Object.keys(BASE).every(k=>Math.abs(P[k]-BASE[k])<1e-6)&&K===1,T=[uguale?"Configurazione di progetto":"Va bene così","Da valutare","Da cambiare"][g];
+  const ic=el("i",{style:`background:var(--${["ok","wa","cr"][g]})${g===1?";color:#0b0b0b":""}`,"aria-hidden":"true"},["✓","!","×"][g]),box=[el("div",{class:"st"},ic,T)];if(M.length){const u=el("ul");M.forEach(m=>u.append(el("li",{},m)));box.push(u)}else box.push(el("p",{class:"n"},uguale?"Sposta un cursore o inserisci una misura: qui compare cosa cambia e cosa conviene fare.":"Accordo, corsa del cono, aria nel condotto e livello restano vicini al progetto."));if(K!==1)box.push(el("p",{class:"n"},"Accordo calibrato sulla misura della cassa."));$("esito").replaceChildren(...box);
+  clearTimeout(tl);tl=setTimeout(()=>{const H=["Accordo","−6 dB","Max 50 Hz","Max 60 Hz","Max 80 Hz"],f=r=>[n(r.fb)+" Hz",n(r.f6)+" Hz",n(r.m50),n(r.m60),n(r.m80)],mv=n(P.vol,0)+" L",mm=n(P.mens,0)+" mm",U=a=>[...new Set(a.map(Math.round))].sort((a,b)=>a-b);
+    tabella("tv",["Volume",...H],U([55,65,73,85,100,P.vol]).map(v=>[n(v,0)+" L",...f(rapido({...P,vol:v}))]),mv);tabella("tm",["Mensola",...H],U([180,205,233,250,270,300,P.mens]).map(v=>[n(v,0)+" mm",...f(rapido({...P,mens:v}))]),mm);
+    tabella("tab",["Frequenza","Risposta con filtri (dB)","Senza filtri (dB)","Massimo (dB)","Corsa (mm)","Impedenza (Ω)"],[30,35,40,45,50,55,60,70,80,100,120,150,200,250,300].map(q=>[q+" Hz",...[o.filt,o.nudo,o.max,o.x,o.Z].map(y=>n(interp(q,o.F,y)))]))},120);
+  try{localStorage.setItem("csx15",JSON.stringify({P,K,MIS}))}catch{}}
+// misure
+const campi=(box,L,f)=>{const o={};for(const[k,l,v]of L){const i=el("input",{type:"number",step:"any",id:"m_"+k});if(v!=null)i.value=v;i.addEventListener("input",f);$(box).append(el("label",{for:"m_"+k},l),i);o[k]=i}return o};
+const mA=campi("fm",[["Re","Re con il multimetro (Ω)",6.2],["Fs","Frequenza del picco (Hz)"],["Zmax","Impedenza al picco (Ω)"],["f1","Frequenza sotto il picco, f1 (Hz)"],["f2","Frequenza sopra il picco, f2 (Hz)"],["M","Massa aggiunta (g)",40],["FsM","Picco con la massa (Hz)"]],calA),mK=campi("fk",[["Lm","Mensola montata ora (mm)",270],["fbm","Minimo tra i due picchi (Hz)"],["ob","Accordo desiderato (Hz)",50]],calK);let TS=null,CA=null,KN=null;
+function calA(){const v={};for(const k in mA)v[k]=mA[k].valueAsNumber;TS=null;const r=$("rm");let t="";
+  if(v.Re>0&&v.Zmax>v.Re)t=`f1 e f2 si leggono dove l'impedenza vale ${n(Math.sqrt(v.Re*v.Zmax))} Ω, ai due lati del picco.`;
+  if(["Re","Fs","Zmax","f1","f2","M","FsM"].every(k=>v[k]>0)){
+    if(!(v.f1<v.Fs&&v.Fs<v.f2))t="f1 deve stare sotto il picco e f2 sopra.";else if(v.FsM>=v.Fs)t="Con la massa il picco deve scendere: controlla i due valori.";else if(v.Zmax<=v.Re)t="L'impedenza al picco deve essere maggiore di Re.";
+    else{TS=daImpedenza(v);const q=(a,b,u,d)=>`${n(a,d)}${u} (${a>=b?"+":"−"}${n(Math.abs(a/b-1)*100,0)}%)`,sm=v.Fs/v.FsM,cs=Math.sqrt(v.f1*v.f2);t=`Fs ${q(TS.Fs,57," Hz",1)}, Mms ${q(TS.Mms,87," g",1)}, Bl ${q(TS.Bl,18," T·m",1)}, Qms ${q(TS.Qms,5.8,"",2)}, Qts ${q(TS.Qts,SR.Qts,"",2)}. Tra parentesi lo scarto dalla scheda.`;
+      if(Math.abs(cs/v.Fs-1)>.04)t+=" Attenzione: f1 e f2 non sono centrate sul picco, conviene ripetere la misura.";if(sm<1.1)t+=" Attenzione: il picco si è spostato poco, usa una massa maggiore.";if(sm>1.6)t+=" Attenzione: la massa è troppo grande, riducila.";
+      const fuori=[["Fs",40,75],["Mms",60,130],["Bl",11,26],["Qms",2,12]].filter(([k,a,b])=>!(TS[k]>=a&&TS[k]<=b));if(fuori.length||v.Re<4||v.Re>8){t+=" Valori troppo lontani dalla scheda ("+(fuori.map(q=>q[0]).join(", ")||"Re")+"): prima di usarli ricontrolla la misura.";TS=null}}}
+  r.textContent=t;$("usa").disabled=!TS}
+function calK(){const L=mK.Lm.valueAsNumber,f=mK.fbm.valueAsNumber,ob=mK.ob.valueAsNumber,r=$("rk");KN=null;let t="";
+  if(L>=100&&L<=350&&f>0&&ob>0){const k=(f/accordo(P.vol,L))**2,m=mensPer(P.vol,ob,k),d=L-m;if(f<30||f>80)t="Il minimo dovrebbe stare tra 30 e 80 Hz: controlla di aver letto quello tra i due picchi.";
+    else{KN={k,L};const pr=accordo(P.vol,L);t=`Il modello prevedeva ${n(pr)} Hz, la misura dà ${n(f)} Hz. `;
+      if(Math.abs(f-ob)<=1)t+="Sei già entro 1 Hz dall'obiettivo: puoi fermarti qui.";else if(d>0)t+=`Per arrivare a ${n(ob,0)} Hz la mensola deve essere di circa ${n(m,0)} mm, cioè ${n(d,0)} mm in meno. Togline prima ${n(Math.max(1,Math.floor(d*.6)),0)}, rimisura e poi completa.`;else t+=`Per arrivare a ${n(ob,0)} Hz serve una mensola più lunga di ${n(-d,0)} mm, circa ${n(m,0)} in tutto.`;
+      if(Math.abs(f/pr-1)>.08)t+=" Lo scarto dal modello è grande: cerca perdite d'aria, controlla volume e fonoassorbente prima di tagliare."}}
+  r.textContent=t;$("usak").disabled=!KN}
+const leggi=(id,f)=>$(id).addEventListener("change",async e=>{const q=e.target.files[0];if(!q)return;f(leggiFile(await q.text()),q.name);e.target.value=""}),err=(id,t)=>{$(id).textContent=t},R2=(i,v)=>{i.value=(+v).toFixed(2)};
+leggi("fa",c=>{const r=c.length>10&&ariaLibera(c,mA.Re.valueAsNumber||6.2);if(!r)return err("rm","Non trovo un picco leggibile in questo file. Servono due colonne: frequenza e impedenza in ohm.");CA=c;for(const k of["Fs","Zmax","f1","f2"])R2(mA[k],r[k]);calA()});
+mA.Re.addEventListener("change",()=>{if(CA){const r=ariaLibera(CA,mA.Re.valueAsNumber);if(r){for(const k of["f1","f2"])R2(mA[k],r[k]);calA()}}});
+leggi("fb",c=>{const i=c.length>10?picco(c,15,150):null;if(i===null)return err("rm","Non trovo un picco leggibile in questo file.");R2(mA.FsM,vertice(c,i)[0]);calA()});
+leggi("fc",c=>{const f=c.length>10&&minimoReflex(c);if(!f)return err("rk","Non trovo due picchi con un minimo in mezzo. Servono due colonne: frequenza e impedenza in ohm.");CURVA=c;R2(mK.fbm,f);calK();agg()});
+$("usa").addEventListener("click",()=>{for(const k of["Re","Fs","Mms","Bl","Qms"])P[k]=+TS[k].toFixed(2);MIS=true;agg();$("esito").scrollIntoView({behavior:"smooth",block:"center"})});
+$("usak").addEventListener("click",()=>{K=KN.k;P.mens=Math.min(320,Math.max(150,Math.round(KN.L)));agg();$("esito").scrollIntoView({behavior:"smooth",block:"center"})});
+$("reset").addEventListener("click",()=>{P={...BASE};K=1;MIS=false;CURVA=null;agg()});
+$("salva").addEventListener("click",()=>{const a=el("a",{download:"cassa-csx15-configurazione.json",href:URL.createObjectURL(new Blob([JSON.stringify({P,K,MIS},null,1)],{type:"application/json"}))});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)});
+function carica(o){const q={...BASE};for(const[,,L]of CT)for(const[k,,,a,b]of L){const v=o&&o.P&&o.P[k];if(typeof v==="number"&&isFinite(v))q[k]=Math.min(b,Math.max(a,v))}P=q;K=o&&o.K>.5&&o.K<2?o.K:1;MIS=!!(o&&o.MIS)}
+$("apri").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.P)throw 0;carica(o);agg()}catch{$("esito").replaceChildren(el("p",{},"Questo file non contiene una configurazione della cassa."))}e.target.value=""});
+try{const o=JSON.parse(localStorage.getItem("csx15"));if(o)carica(o)}catch{}
+disegna();
+</script></body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex,nofollow">
+<title>Cassa CSX15 in 3D</title>
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 -apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;color:#1c1c1c;background:#dcdcdb;display:flex;flex-direction:column;min-height:100dvh}
+model-viewer{flex:1;width:100%;min-height:55dvh;background:#dcdcdb;--poster-color:#dcdcdb;--progress-bar-color:#c4481a}
+.info{background:#fff;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+.info>div{max-width:640px;margin:auto}
+h1{font-size:20px;margin:0 0 2px}
+p{margin:0 0 12px;color:#555}
+#ar{display:none;width:100%;min-height:52px;border:0;border-radius:10px;background:#c4481a;color:#fff;font:600 17px/1.2 inherit;font-family:inherit;cursor:pointer}
+#ar:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+#nota{font-size:14px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="cassa-csx15.glb" ios-src="cassa-csx15.usdz" alt="Modello 3D della cassa CSX15, nera, con griglia e maniglie incassate"
+ ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor"
+ camera-controls touch-action="none" camera-orbit="32deg 76deg 1.9m" min-camera-orbit="auto 20deg 0.8m" max-camera-orbit="auto 95deg 4m" field-of-view="26deg"
+ environment-image="neutral" exposure="1.25" shadow-intensity="1" shadow-softness="0.8" interaction-prompt="none">
+ <span slot="ar-button"></span>
+</model-viewer>
+<div class="info"><div>
+<h1>Cassa CSX15</h1>
+<p>49 cm di larghezza, 61 di altezza, 58 di profondità</p>
+<button id="ar" type="button">Vedi nella tua stanza</button>
+<p id="nota">Trascina per ruotare la cassa.</p>
+</div></div>
+<script type="module">
+const mv=document.getElementById('mv'),b=document.getElementById('ar'),n=document.getElementById('nota');
+const stato=()=>{
+  if(mv.canActivateAR){b.style.display='block';n.textContent='Inquadra il pavimento e muovi piano il telefono. La cassa appare a grandezza reale.'}
+  else if(/Android|iPhone|iPad/i.test(navigator.userAgent))n.textContent='Trascina per ruotare la cassa. Per vederla nella stanza apri questo link in Chrome (Android) o Safari (iPhone); se il pulsante non compare, il telefono non supporta la realtà aumentata.';
+  else n.textContent='Trascina per ruotare la cassa. Per vederla nella tua stanza apri questo link dal telefono.';
+};
+mv.addEventListener('load',stato);
+mv.addEventListener('error',()=>{n.textContent='Il modello non si è caricato. Controlla la connessione e ricarica la pagina.'});
+mv.addEventListener('ar-status',e=>{if(e.detail.status==='failed')n.textContent='Questo telefono non riesce ad aprire la realtà aumentata. Puoi comunque ruotare il modello qui sopra.'});
+b.addEventListener('click',()=>mv.activateAR());
+</script>
+</body>
+</html>

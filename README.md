@@ -1,0 +1,45 @@
+# Cassa CSX15
+
+Cassa a gamma intera per il coassiale da 15" Master Audio CSX15, da usare da sola e senza subwoofer. Guscio simmetrico a otto facce in multistrato di betulla, inclinato di 9°, rivestito in moquette nera, con griglia e maniglie incassate.
+
+![Cassa CSX15](render/fronte-con-griglia.png)
+
+**Versione 4.2.** Le prestazioni sono simulate, non ancora misurate.
+
+| | |
+|---|---|
+| Ingombro | 490 × 613 × 577 mm |
+| Volume netto | circa 73 L |
+| Accordo reflex | 50 Hz |
+| Bassi con filtri DSP | −3 dB a 50 Hz, −6 dB a 45 Hz |
+| Livello massimo calcolato a 1 m | circa 116 dB a 60 Hz, 121 dB a 100 Hz |
+| Limitatore | 28 V |
+| Peso stimato | circa 30 kg |
+
+## Dove trovare le cose
+
+| Percorso | Contenuto |
+|---|---|
+| `Progetto-CSX15-pubblico.pdf` | Il progetto completo: disegni, materiali, montaggio, test e motivi delle scelte |
+| `Cassa-CSX15-v4.2-finale.f3d` / `.step` | Modello 3D della cassa finita |
+| `Cassa-CSX15-v4.2-pannelli-da-tagliare.step` | Pezzi separati, prima della stondatura |
+| `pacchetto-falegname/` | DXF, sagome 1:1, scheda di taglio e richiesta di preventivo |
+| `gemello-digitale/` | Pagina interattiva da aprire nel browser: prova modifiche, inserisci le misure, calcola di quanto accorciare la mensola |
+| `realta-aumentata/` | Modelli per vedere la cassa nella stanza con iPhone e Android |
+| `render/` | Immagini realistiche |
+| `simulazione-3D/` | Script di calcolo e, in `dati/`, i risultati |
+| `sorgenti-pdf/` | Script che genera il PDF |
+| [Pagina del produttore](https://www.masteraudionline.com/Prodotto/csx15/) | Scheda originale dell'altoparlante, non inclusa qui |
+| `versioni-precedenti/` | Versioni superate, da non usare per tagliare |
+
+## Prima di tagliare il legno
+
+- [ ] Altoparlante, amplificatore e DSP definiti
+- [ ] Parametri dell'altoparlante misurati e inseriti nel gemello digitale
+- [ ] Maniglie, presa e altoparlante in mano, per confermare i fori
+- [ ] Spessore reale del multistrato misurato
+- [ ] Angoli provati su listelli di scarto
+
+## Note sugli script
+
+Gli script sono quelli usati durante il progetto e usano `LAVORO` come segnaposto della cartella di lavoro: per rieseguirli va sostituito. Le mesh pesanti non sono incluse, perché si rigenerano da Fusion 360 con `simulazione-3D/fus6.py`.

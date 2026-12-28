@@ -1,0 +1,9 @@
+.DS_Store
+.playwright-mcp/
+__pycache__/
+*.zip
+# solo in locale: scheda del produttore e file legati al server o al Mac
+scheda-CSX15.pdf
+Progetto-Cassa-CSX15.pdf
+versioni-precedenti/*.pdf
+realta-aumentata/sorgenti/pubblica.sh

@@ -1,0 +1,20 @@
+Guscio_fondo                  310 x  496  lati 280/310  2.57 L lama 22.3 / 22.3
+Guscio_spigolo_basso_DX       127 x  494  lati 71/127  0.81 L lama 22.3 / 22.3
+Guscio_fianco_DX              458 x  493  lati 420/430  3.71 L lama 22.3 / 22.5
+Guscio_spigolo_alto_DX        129 x  490  lati 71/127  0.81 L lama 22.5 / 22.5
+Guscio_cielo                  310 x  490  lati 280/310  2.54 L lama 22.5 / 22.5
+Guscio_spigolo_alto_SX        129 x  490  lati 71/127  0.81 L lama 22.5 / 22.5
+Guscio_fianco_SX              458 x  493  lati 420/430  3.71 L lama 22.5 / 22.3
+Guscio_spigolo_basso_SX       127 x  494  lati 71/127  0.81 L lama 22.3 / 22.3
+Frontale                      445 x  485  lati 293/445  2.07 L 
+Schienale                     344 x  484  lati 265/265  2.96 L 
+Mensola_reflex                445 x  233  lati 393/445  1.17 L 
+Assorbente_schienale          348 x  369  lati 266/348  5.17 L 
+salto Assorbente_spigolo_basso_DX
+Assorbente_fianco_DX          375 x  274  lati 332/360  3.70 L 
+Assorbente_spigolo_alto_DX     95 x  272  lati 62/94  0.67 L 
+Assorbente_cielo              285 x  272  lati 269/285  2.83 L 
+Assorbente_spigolo_alto_SX     95 x  272  lati 62/94  0.67 L 
+Assorbente_fianco_SX          375 x  274  lati 332/360  3.70 L 
+salto Assorbente_spigolo_basso_SX
+legno 22.0 L 15.2 kg | assorbente 16.7 L
