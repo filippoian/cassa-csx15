@@ -28,6 +28,7 @@ Cassa a gamma intera per il coassiale da 15" Master Audio CSX15, da usare da sol
 | `altoparlante/` | Il CSX15 ricostruito in 3D (`.step`, `.glb`), la cassa completa per Fusion 360 e gli script |
 | `realta-aumentata/` | Modelli per vedere la cassa nella stanza con iPhone e Android |
 | `render/` | Immagini realistiche |
+| `tavole/` | Otto tavole in stile cianografia, ricavate dai solidi CAD: PDF vettoriale e immagini |
 | `simulazione-3D/` | Script di calcolo e, in `dati/`, i risultati |
 | `sorgenti-pdf/` | Script che genera il PDF |
 | [Pagina del produttore](https://www.masteraudionline.com/Prodotto/csx15/) | Scheda originale dell'altoparlante, non inclusa qui |
@@ -36,6 +37,8 @@ Cassa a gamma intera per il coassiale da 15" Master Audio CSX15, da usare da sol
 ## L'altoparlante in 3D
 
 ![Altoparlante visto da dietro](render/altoparlante-dietro.png)
+
+![Tavola della sezione](tavole/2-sezione.png)
 
 È una ricostruzione non ufficiale: rispetta le quote della scheda e ricava le altre dalle foto del prodotto. L'interno del magnete è uno schema. Prima di forare vale la misura sull'altoparlante vero. Master Audio e CSX15 sono nomi del produttore, che non è coinvolto in questo progetto.
 
