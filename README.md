@@ -28,6 +28,7 @@ Cassa a gamma intera per il coassiale da 15" Master Audio CSX15, da usare da sol
 | `altoparlante/` | Il CSX15 ricostruito in 3D (`.step`, `.glb`), la cassa completa per Fusion 360 e gli script |
 | `realta-aumentata/` | Modelli per vedere la cassa nella stanza con iPhone e Android |
 | `render/` | Immagini realistiche |
+| `video/` | Video di montaggio di 78 secondi, dal foglio di legno alla cassa finita |
 | `tavole/` | Otto tavole in stile cianografia, ricavate dai solidi CAD: PDF vettoriale e immagini |
 | `simulazione-3D/` | Script di calcolo e, in `dati/`, i risultati |
 | `sorgenti-pdf/` | Script che genera il PDF |
