@@ -43,13 +43,13 @@ def spl(p,k=10): # Catmull-Rom
     for i in range(1,len(q)-2):
         for t in np.linspace(0,1,k,endpoint=False): o.append(.5*((2*q[i])+(-q[i-1]+q[i+1])*t+(2*q[i-1]-5*q[i]+4*q[i+1]-q[i+2])*t*t+(-q[i-1]+3*q[i]-3*q[i+1]+q[i+2])*t**3))
     return np.array(o+[p[-1]])
-nogr="nogr" in shots[0]; intr=shots[0]=="interno"
+MODO=sys.argv[1]; nogr=MODO=="vuota"; intr=False
 if intr: M.update(json.load(open(V3+"mesh6i.json")))
 BET=mat("Betulla",(.42,.27,.14),.6,bump=[(300,.25,.0004)])
 FUR=[]
 for k,d in M.items():
     if k=="CSX15_ingombro" or (nogr or intr) and k[:4] in("Grig","Dist"): continue
-    if k[:3]=="Ass" and not intr: continue
+    
     X=np.array(d["v"]).reshape(-1,3); T=np.array(d["t"]).reshape(-1,3); n=np.array(d["n"]).reshape(-1,3); U=X@Rm; Cn=U[T].mean(1); nU=np.cross(U[T[:,1]]-U[T[:,0]],U[T[:,2]]-U[T[:,0]]); Ar=np.linalg.norm(nU,axis=1)/2; nU/=np.maximum(2*Ar[:,None],1e-12)
     if k in("Guscio","Schienale"):
         ds=dist(Cn); ext=(ds>-1.15)|(Cn[:,1]<2.2) if k=="Guscio" else Cn[:,1]>48.99
@@ -97,8 +97,9 @@ if not(nogr or intr):
 # altoparlante dal riferimento fotografico
 sys.path.insert(0,V3+"../alt"); import rmat # altoparlante fedele, solo i pezzi che si vedono da davanti
 def monta(X): b=math.radians(22.5); x,z=-X[:,0],X[:,1]; return rot(np.c_[x*math.cos(b)+z*math.sin(b),8.8+X[:,2],-x*math.sin(b)+z*math.cos(b)+zc*10])
-ALT=rmat.carica(monta,pk=V3+"../alt/mesh2.pkl",smooth=40,nomi={"Cestello","Guarnizione","Sospensione","Cono","Tromba","Retina_gola","Fondo_gola","Viti_gola"})
-for i in range(8): t=math.radians(22.5+45*i); x,z=18.75*math.cos(t),zc+18.75*math.sin(t); lathe("v",[(.01,1.12),(.22,1.12),(.25,.9),(.44,.88),(.48,.94),(.48,1.3)],STE,x,z,32); lathe("r",[(.4,1.28),(.56,1.27),(.58,1.4)],MET,x,z,32)
+ALT=rmat.carica(monta,pk=V3+"../alt/mesh2.pkl",smooth=40) if MODO!="vuota" else {}
+if MODO!="vuota":
+  for i in range(8): t=math.radians(22.5+45*i); x,z=18.75*math.cos(t),zc+18.75*math.sin(t); lathe("v",[(.01,1.12),(.22,1.12),(.25,.9),(.44,.88),(.48,.94),(.48,1.3)],STE,x,z,32); lathe("r",[(.4,1.28),(.56,1.27),(.58,1.4)],MET,x,z,32)
 z0=J["zb"]*100+11; Y=49.3
 def back(n,pr,m,x=0,z=z0,s=64): lathe(n,[(r,Y+y) for r,y in pr],m,x,z,s)
 back("sp1",[(1.5,0),(1.5,.25),(1.42,.32),(1.22,.32),(1.18,.25),(1.18,-1.5),(.01,-1.5)],RUB); back("sp2",[(.85,-1.4),(.85,.1),(.78,.16),(.62,.16),(.6,.1),(.6,-1.4)],BLU)
@@ -124,13 +125,14 @@ for o in list(D.objects):
 def simple(m,col,r,me=0):
     m.node_tree.nodes.clear(); N=m.node_tree.nodes; b=N.new("ShaderNodeBsdfPrincipled"); u=N.new("ShaderNodeOutputMaterial"); m.node_tree.links.new(b.outputs[0],u.inputs[0]); b.inputs["Base Color"].default_value=(*col,1); b.inputs["Roughness"].default_value=r; b.inputs["Metallic"].default_value=me; return b
 for m,c,r,k in((PNT,(.016,)*3,.65,0),(ORA,(.55,.085,.01),.5,0),(MET,(.018,.018,.020),.68,0),(RUB,(.018,)*3,.8,0),(STE,(.16,.16,.17),.35,1),(CON,(.024,)*3,.85,0),(TEL,(.02,)*3,.7,0),(HOR,(.018,)*3,.3,0),(GUA,(.04,)*3,.95,0),(ALU,(.02,)*3,.42,0),(BLU,(.02,.09,.40),.35,0)): simple(m,c,r,k)
-for n_,c,r in(("Cestello",(.02,)*3,.42),("Guarnizione",(.035,)*3,.92),("Sospensione",(.022,)*3,.85),("Cono",(.026,.027,.029),.8),("Tromba",(.016,)*3,.5),("Retina_gola",(.006,)*3,.85),("Fondo_gola",(.006,)*3,.8),("Viti_gola",(.05,)*3,.4)): simple(ALT[n_].data.materials[0],c,r)
+for n_,o_ in ALT.items():
+    m_=o_.data.materials[0]; I_=m_.node_tree.nodes["Principled BSDF"].inputs; c_=[min(1,v*1.4+.006) for v in I_["Base Color"].default_value[:3]]; simple(m_,tuple(c_),max(.3,I_["Roughness"].default_value),I_["Metallic"].default_value)
 b=simple(CAR,(.02,)*3,.96); N=CAR.node_tree.nodes; L=CAR.node_tree.links; HERE="LAVORO/ar/"
 b.inputs["Specular IOR Level"].default_value=.5
 ic=N.new("ShaderNodeTexImage"); ic.image=D.images.load(HERE+"moq_c.jpg"); L.new(ic.outputs[0],b.inputs["Base Color"]); im=N.new("ShaderNodeTexImage"); im.image=D.images.load(HERE+"moq_n.jpg"); im.image.colorspace_settings.name="Non-Color"; nm=N.new("ShaderNodeNormalMap"); L.new(im.outputs[0],nm.inputs["Color"]); L.new(nm.outputs[0],b.inputs["Normal"])
 # interno: nero assorbente, perche' in AR manca l'ombra dentro il condotto
-INT=mat("Interno",(.003,)*3); b2=simple(INT,(.0025,)*3,1.); b2.inputs["Specular IOR Level"].default_value=.05
-D.objects["Guscio"].data.materials[0]=INT
+INT=mat("Interno",(.003,)*3); b2=simple(INT,(.02,)*3 if MODO in("vuota","taglio") else (.0025,)*3,1.); simple(FEL,(.5,.49,.46),.95); simple(BET,(.55,.38,.21),.7); b2.inputs["Specular IOR Level"].default_value=.05
+if "Guscio" in D.objects: D.objects["Guscio"].data.materials[0]=INT
 # UV a proiezione (12 cm per ripetizione) solo dove serve la moquette
 for o in D.objects:
     if o.name in("Guscio","Schienale"):
@@ -140,10 +142,25 @@ for o in D.objects:
             if ax!=1 and abs(n_[0])>.3 and abs(n_[2])>.3: t=(co[list(p.vertices)][:,2]*np.sign(-n_[0]*n_[2]) if False else np.hypot(1,0)*(co[list(p.vertices)][:,0]*n_[2]-co[list(p.vertices)][:,2]*n_[0])); c_=np.c_[co[list(p.vertices)][:,1],t]
             else: c_=co[list(p.vertices)][:,ij]
             for li,q in zip(p.loop_indices,c_): uv.data[li].uv=(q/.12).tolist()
+if MODO=="altoparlante": [D.objects.remove(o) for o in list(D.objects) if o not in ALT.values()]
+if MODO=="taglio":
+    TINTA={}
+    for o in list(D.objects):
+        bpy.context.view_layer.objects.active=o; [q.select_set(False) for q in D.objects]; o.select_set(True); n=o.name.split(".")[0]; me=o.data; bas=me.materials[0]
+        cm=BET if n in("Guscio","Schienale","Frontale") else bas
+        if n in("Guscio","Schienale","Frontale"): me.materials.append(BET)
+        ix=len(me.materials)-1; na=len(me.polygons)
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.bisect(plane_co=(.0002,0,0),plane_no=(1,0,0),use_fill=n!="Lamiera",clear_outer=True)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        if not len(me.polygons): D.objects.remove(o); continue
+        if cm is BET:
+            for p in me.polygons:
+                if abs(p.normal.x)>.999 and abs(p.center.x-.0002)<1e-5: p.material_index=ix
 # un oggetto per materiale, appoggiato a terra e centrato
-bpy.ops.object.select_all(action="SELECT"); bpy.context.view_layer.objects.active=D.objects["Guscio"]; bpy.ops.object.convert(target="MESH"); bpy.ops.object.join(); o=bpy.context.object; o.name="Cassa_CSX15"
+bpy.ops.object.select_all(action="SELECT"); bpy.context.view_layer.objects.active=D.objects.get("Guscio") or D.objects["Cestello"]; bpy.ops.object.convert(target="MESH"); bpy.ops.object.join(); o=bpy.context.object; o.name="Cassa_CSX15"
+
+if MODO=="altoparlante": o.data.transform(__import__("mathutils").Matrix.Rotation(math.radians(9),4,"X"))
 co=np.array([v.co[:] for v in o.data.vertices]); lo,hi=co.min(0),co.max(0); print("misure mm",((hi-lo)*1000).round(1)); o.data.transform(__import__("mathutils").Matrix.Translation((-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,-lo[2]))); print("triangoli",sum(len(p.vertices)-2 for p in o.data.polygons))
 print("slot",[m.name for m in o.data.materials])
-bpy.ops.export_scene.gltf(filepath=HERE+"v2/cassa-csx15-v2.glb",export_format="GLB",export_yup=True,export_image_format="AUTO",export_jpeg_quality=85,export_animations=False,export_materials="EXPORT")
-bpy.ops.wm.usd_export(filepath=HERE+"v2/cassa-csx15-v2.usdz",export_materials=True,generate_preview_surface=True,export_textures_mode="NEW",convert_orientation=True,export_global_forward_selection="NEGATIVE_Z",export_global_up_selection="Y",triangulate_meshes=True,export_animation=False,root_prim_path="/Cassa",convert_scene_units="METERS",convert_world_material=False,export_lights=False,export_cameras=False)
-bpy.ops.wm.save_as_mainfile(filepath=HERE+"v2/ar.blend")
+bpy.ops.export_scene.gltf(filepath=HERE+"v3/"+MODO+"-v3.glb",export_format="GLB",export_yup=True,export_image_format="AUTO",export_jpeg_quality=85,export_animations=False,export_materials="EXPORT")
+bpy.ops.wm.usd_export(filepath=HERE+"v3/"+MODO+"-v3.usdz",export_materials=True,generate_preview_surface=True,export_textures_mode="NEW",convert_orientation=True,export_global_forward_selection="NEGATIVE_Z",export_global_up_selection="Y",triangulate_meshes=True,export_animation=False,root_prim_path="/Cassa",convert_scene_units="METERS",convert_world_material=False,export_lights=False,export_cameras=False)

@@ -6,45 +6,68 @@
 <link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow">
 <title>Cassa CSX15 in 3D</title>
-<script type="module" src="model-viewer.min.js"></script>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{font:16px/1.45 -apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;color:#1c1c1c;background:#dcdcdb;display:flex;flex-direction:column;min-height:100dvh}
-model-viewer{flex:1;width:100%;min-height:55dvh;background:#dcdcdb;--poster-color:#dcdcdb;--progress-bar-color:#c4481a}
-.info{background:#fff;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
-.info>div{max-width:640px;margin:auto}
-h1{font-size:20px;margin:0 0 2px}
-p{margin:0 0 12px;color:#555}
-#ar{display:none;width:100%;min-height:52px;border:0;border-radius:10px;background:#c4481a;color:#fff;font:600 17px/1.2 inherit;font-family:inherit;cursor:pointer}
-#ar:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
-#nota{font-size:14px;margin:12px 0 0}
+body{font:16px/1.4 -apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;color:#1c1c1c;background:#dcdcdb;display:flex;flex-direction:column;height:100dvh}
+#scena{position:relative;flex:1;min-height:240px;background:radial-gradient(circle at 50% 42%,#ececeb,#cfcfce);touch-action:none;overflow:hidden}
+#scena canvas{display:block;outline:none}
+#carica{position:absolute;inset:0;display:grid;place-items:center;color:#555;text-align:center;padding:24px}
+#viste{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
+#viste button{min-height:40px;padding:4px 12px;border:0;border-radius:9px;background:#ffffffd9;font:inherit;font-size:14px;color:#1c1c1c;cursor:pointer}
+#pezzo{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#fff;border-radius:9px;padding:8px 12px;font-size:14px;color:#555}#pezzo b{display:block;color:#1c1c1c;font-size:15px}
+.info{background:#fff;padding:12px 16px calc(14px + env(safe-area-inset-bottom));max-height:62dvh;overflow:auto}
+.info>div{max-width:680px;margin:auto;display:grid;gap:10px}
+.seg{display:flex;border:1px solid #bdbdbb;border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:46px;padding:4px 6px;border:0;border-left:1px solid #dcdcdb;background:#fff;color:#1c1c1c;font:inherit;font-size:14.5px;line-height:1.2;cursor:pointer}.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:#1c1c1c;color:#fff}
+.riga{display:flex;gap:8px;flex-wrap:wrap}.tg{flex:1;min-height:46px;padding:4px 12px;border:1px solid #bdbdbb;border-radius:10px;background:#fff;color:#1c1c1c;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed=true]{background:#fbeae3;border-color:#c4481a;font-weight:600}
+#raggi{display:grid;gap:10px}#raggi label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:15px}
+input[type=range]{width:100%;height:36px;accent-color:#c4481a;margin:0}
+#ar{display:block;width:100%;min-height:52px;border:0;border-radius:10px;background:#c4481a;color:#fff;font:600 17px/1.2 -apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
+#nota{font-size:13.5px;margin:0;color:#555}
+@media(min-width:900px) and (min-height:560px){body{flex-direction:row}.info{width:380px;max-height:none;padding:24px 20px}.info>div{gap:14px}}
 </style>
 </head>
 <body>
-<model-viewer id="mv" src="cassa-csx15-v2.glb" ios-src="cassa-csx15-v2.usdz" alt="Modello 3D della cassa CSX15, nera, con griglia e maniglie incassate"
- ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor"
- camera-controls touch-action="none" camera-orbit="32deg 76deg 1.9m" min-camera-orbit="auto 20deg 0.8m" max-camera-orbit="auto 95deg 4m" field-of-view="26deg"
- environment-image="neutral" exposure="1.25" shadow-intensity="1" shadow-softness="0.8" interaction-prompt="none">
- <span slot="ar-button"></span>
-</model-viewer>
+<div id="scena"><div id="carica" role="status">Carico il modello…</div><div id="viste" hidden></div><div id="pezzo" hidden aria-live="polite"></div></div>
 <div class="info"><div>
-<h1>Cassa CSX15</h1>
-<p>49 cm di larghezza, 61 di altezza, 58 di profondità</p>
-<button id="ar" type="button">Vedi nella tua stanza</button>
-<p id="nota">Trascina per ruotare la cassa.</p>
+<div class="seg" id="modi" role="group" aria-label="Cosa mostrare"></div>
+<div class="riga"><button class="tg" id="rx" type="button" aria-pressed="false">Raggi X</button><button class="tg" id="gr" type="button" aria-pressed="true">Griglia</button></div>
+<div id="raggi" hidden>
+<label>Taglio <input type="range" id="tg" min="0" max="100" step="0.5" value="50"></label>
+<div class="seg" id="assi" role="group" aria-label="Direzione del taglio"></div>
+<button class="tg" id="ve" type="button" aria-pressed="false">Legno trasparente</button>
+</div>
+<button id="ar" type="button" hidden>Vedi nella tua stanza</button>
+<p id="nota"></p>
 </div></div>
-<script type="module">
-const mv=document.getElementById('mv'),b=document.getElementById('ar'),n=document.getElementById('nota');
-const stato=()=>{
-  if(mv.canActivateAR){b.style.display='block';n.textContent='Inquadra il pavimento e muovi piano il telefono. La cassa appare a grandezza reale.'}
-  else if(/Android|iPhone|iPad/i.test(navigator.userAgent))n.textContent='Trascina per ruotare la cassa. Per vederla nella stanza apri questo link in Chrome (Android) o Safari (iPhone); se il pulsante non compare, il telefono non supporta la realtà aumentata.';
-  else n.textContent='Trascina per ruotare la cassa. Per vederla nella tua stanza apri questo link dal telefono.';
-};
-mv.addEventListener('load',stato);
-mv.addEventListener('error',()=>{n.textContent='Il modello non si è caricato. Controlla la connessione e ricarica la pagina.'});
-mv.addEventListener('ar-status',e=>{if(e.detail.status==='failed')n.textContent='Questo telefono non riesce ad aprire la realtà aumentata. Puoi comunque ruotare il modello qui sopra.'});
-b.addEventListener('click',()=>mv.activateAR());
+<script src="visore-v3.js"></script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),INFO={Guscio:['Guscio','Betulla da 18 mm e moquette nera'],Schienale:['Schienale','Betulla da 18 mm'],Frontale:['Pannello frontale','Betulla da 18 mm, foro da 351 mm'],Mensola:['Mensola del condotto','Decide fin dove scendono i bassi'],Griglia:['Griglia','Lamiera forata nera'],Presa:['Piastra connettori','Presa Speakon'],Piedini:['Piedini','Gomma'],A_Cestello:['Cestello','Alluminio, 5 coppie di razze'],A_Guarnizione:['Guarnizione','Sigilla sul pannello frontale'],A_Sospensione:['Sospensione','Tiene centrato il cono e lo lascia muovere'],A_Cono:['Cono','Spinge l\'aria per bassi e medi'],A_Centratore:['Centratore','Riporta il cono in posizione'],A_Bobina:['Bobina','75 mm: qui passa la corrente'],A_Supporto_bobina:['Supporto della bobina','Collega la bobina al cono'],A_Tromba:['Tromba degli acuti','Resta ferma mentre il cono si muove'],A_Piastra_anteriore:['Piastra anteriore','Acciaio, porta il campo magnetico alla bobina'],A_Ferrite:['Magnete','Ferrite'],A_Colla:['Magnete','Ferrite'],A_Piastra_posteriore:['Piastra posteriore','Acciaio, chiude il circuito magnetico'],A_Calotta_acuti:['Unità degli acuti','Calotta blu con alette'],A_Morsettiera:['Morsettiera','Contatti del woofer'],A_Linguette:['Morsettiera','Contatti del woofer'],A_Trecce:['Trecce','Portano la corrente alla bobina']};
+const nome=k=>INFO[k]||(/^Assorb/.test(k)?['Fonoassorbente','Poliestere da 40 mm']:/^Manigl/.test(k)?['Maniglia incassata','Non sporge dal fianco']:/Morsetti|Tapp/.test(k)?['Morsetti degli acuti','']:/gola/.test(k)?['Gola degli acuti','']:/Etich|Scritta/.test(k)?['Etichetta','']:['Altoparlante','']);
+let V=null,modo='completa',rx=false,asse='x';
+const preme=(b,v)=>b.setAttribute('aria-pressed',v?'true':'false'),seg=(id,L,f)=>{for(const[k,t]of L){const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.k=k;b.addEventListener('click',()=>f(k));$(id).append(b)}};
+const segna=(id,k)=>{for(const b of $(id).children)preme(b,b.dataset.k===k)};
+// realtà aumentata: visore di sistema del telefono
+const a0=document.createElement('a'),IOS=!!(a0.relList&&a0.relList.supports&&a0.relList.supports('ar')),ANDROID=/android/i.test(navigator.userAgent);
+const file=()=>rx&&modo==='completa'&&+$('tg').value>0?'taglio':modo;
+function apriAR(){const f=file();if(IOS){const a=document.createElement('a'),i=document.createElement('img');a.rel='ar';a.href=new URL(f+'-v3.usdz',location.href)+'#allowsContentScaling=0';a.append(i);a.style.display='none';document.body.append(a);a.click();setTimeout(()=>a.remove(),1000)}
+  else{const g=new URL(f+'-v3.glb',location.href).href;location.href='intent://arvr.google.com/scene-viewer/1.2?file='+encodeURIComponent(g)+'&mode=ar_preferred&resizable=false&title='+encodeURIComponent('Cassa CSX15')+'#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(location.href)+';end;'}}
+$('ar').hidden=!(IOS||ANDROID);$('ar').addEventListener('click',apriAR);
+function mostra(){segna('modi',modo);segna('assi',asse);preme($('rx'),rx);$('raggi').hidden=!rx;$('gr').hidden=modo!=='completa';$('ve').hidden=modo==='altoparlante';
+  if(V){V.modo=modo;V.asse=asse;V.q=rx?+$('tg').value/100:0;V.vetro=rx&&$('ve').getAttribute('aria-pressed')==='true';V.gr=$('gr').getAttribute('aria-pressed')==='true';V.agg()}
+  $('nota').textContent=IOS||ANDROID?(rx?(modo==='completa'?'Nella tua stanza il taglio è fisso a metà: il cursore funziona solo qui.':'Nella tua stanza il pezzo appare intero: il cursore funziona solo qui.'):'Trascina per girare, pizzica per avvicinarti, tocca un pezzo per sapere cos\'è.'):'Trascina per girare, tocca un pezzo per sapere cos\'è. Per vederla nella tua stanza apri questo link dal telefono.'}
+seg('modi',[['completa','Cassa completa'],['altoparlante','Solo altoparlante'],['vuota','Senza altoparlante']],k=>{const c=(modo==='altoparlante')!==(k==='altoparlante');modo=k;mostra();if(V){V.scegli(null);if(c)V.guarda(rx?'fianco':'fronte')}});
+const VA={x:'fianco',y:'fronte',z:'alto'};seg('assi',[['x','Dal fianco'],['y','Da davanti'],['z','Dall\'alto']],k=>{asse=k;mostra();if(V)V.guarda(VA[k])});
+$('rx').addEventListener('click',()=>{rx=!rx;mostra();if(V)V.guarda(rx?VA[asse]:'fronte')});$('tg').addEventListener('input',mostra);for(const i of['ve','gr'])$(i).addEventListener('click',()=>{preme($(i),$(i).getAttribute('aria-pressed')!=='true');mostra()});
+for(const[k,t]of[['fronte','Fronte'],['fianco','Fianco'],['retro','Retro']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>V&&V.guarda(k));$('viste').append(b)}
+mostra();
+(async()=>{try{const g=async(f,j)=>{const r=await fetch(f);if(!r.ok)throw Error(f);return j?r.json():r.arrayBuffer()},[c,a,h]=await Promise.all([g('cassa-3d-v3.glb'),g('altoparlante-3d-v3.glb'),g('griglia-v3.json',1)]);const v=new V3.Online($('scena'),c,a,h,null);await v.pronto;v.prepara();V=v;v.suScelta=k=>{const b=$('pezzo');b.hidden=!k;if(k){const[t,d]=nome(k),e=document.createElement('b');e.textContent=t;b.replaceChildren(e,d)}};v.guarda('fronte');v.cam.position.copy(v.va);v.o.target.copy(v.vt);mostra();$('carica').remove();$('viste').hidden=false;document.body.dataset.pronto='1'}
+catch(e){console.error(e);$('carica').textContent='Non riesco a mostrare il modello qui. '+(IOS||ANDROID?'Puoi comunque vederlo nella tua stanza con il pulsante arancione.':'Prova con un altro browser.')}})();
 </script>
 </body>
 </html>
