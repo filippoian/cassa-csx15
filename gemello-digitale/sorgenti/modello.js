@@ -14,7 +14,7 @@ function punto(d,f,Vb,Fb,V,tc=0,iters=25){ // un tono alla frequenza f, V effica
   for(let i=0;i<iters;i++){const R=.5*RHO*1.2*up*.85/S0,Zp=[R,w*Map],Y=add(add([wb*Cab/QL,w*Cab],inv(Zp)),[0,0]),Zab=inv(Y);
     Zm=add([d.Rms,w*d.Mms-1/(w*d.Cms)],sc(Zab,d.Sd*d.Sd));v=div([V*d.Bl,0],add(mul(ze,Zm),[d.Bl**2,0]));P=mul(sc(v,d.Sd),Zab);Up=div(P,Zp);up=.5*up+.5*abs(Up)*Math.SQRT2/S0}
   const Q=add(sc(v,d.Sd),add(sc(Up,-1),sc(P,-wb*Cab/QL)));
-  return{spl:20*Math.log10(RHO*w*abs(Q)/2/Math.PI/2e-5+1e-9),x:abs(v)/w*Math.SQRT2,u:up,Z:abs(add(ze,div([d.Bl**2,0],Zm)))}}
+  return{vc:v,Up,spl:20*Math.log10(RHO*w*abs(Q)/2/Math.PI/2e-5+1e-9),x:abs(v)/w*Math.SQRT2,u:up,Z:abs(add(ze,div([d.Bl**2,0],Zm)))}}
 const corr=f=>interp(f,CORR[0],CORR[1]);
 function passaalto(f,f0){if(!f0)return 1;const x=f/f0,a=1-x*x;return x**4/(Math.hypot(a,.7654*x)*Math.hypot(a,1.8478*x))}
 function peq(f,f0,g,Q){const A=10**(g/40),x=f/f0,a=1-x*x;return Math.hypot(a,x*A/Q)/Math.hypot(a,x/A/Q)}

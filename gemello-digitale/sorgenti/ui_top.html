@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cassa CSX15: gemello digitale</title><link rel="icon" href="data:,">
+<style>
+/*STILE1*/
+:root{--s3:#00b894;--s4:#6a4ce2;--sc1:#eceef1;--sc2:#cfd4da}@media(prefers-color-scheme:dark){:root{--s3:#00a888;--s4:#9887ef;--sc1:#2a2d31;--sc2:#141517}}
+[hidden]{display:none!important}
+nav{display:flex;gap:4px;overflow-x:auto}nav button{border:0;border-radius:8px;background:none;color:var(--t2);white-space:nowrap}nav button[aria-selected=true]{background:var(--wash);color:var(--t1);font-weight:600}
+main{grid-template-columns:310px minmax(0,1fr);max-width:1680px}main.sola{grid-template-columns:minmax(0,1fr);max-width:1200px}main.sola #ctl{display:none}
+.ott{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.ott button{justify-content:center;font-size:13px;padding:4px 6px}
+#palco{padding:0;overflow:hidden;margin-bottom:16px}#scena{position:relative;height:min(62vh,600px);min-height:360px;background:radial-gradient(circle at 50% 40%,var(--sc1),var(--sc2));touch-action:none}#scena canvas{display:block;outline:none}
+#palco:fullscreen{display:flex;flex-direction:column;border:0;border-radius:0}#palco:fullscreen #scena{flex:1;height:auto}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;align-items:center}.bar button{min-height:34px;font-size:13px;padding:4px 10px}.bar button[aria-pressed=true]{background:var(--wash);border-color:var(--s1);font-weight:600}.bt button[aria-pressed=true]{background:var(--wash);border-color:var(--s1);font-weight:600}.bar .sp{flex:1}.bar .et{font-size:12.5px;color:var(--t2)}
+#onda{border-top:1px solid var(--gr);display:grid;grid-template-columns:auto minmax(140px,1fr) auto;gap:8px 14px;align-items:center;padding:10px 14px}#onda input[type=range]{width:100%;accent-color:var(--s1)}#onda .fq{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;min-width:84px}
+#let{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13.5px;color:var(--t2)}#let b{color:var(--t1);font-variant-numeric:tabular-nums}
+#pezzo{position:absolute;left:12px;bottom:12px;max-width:min(330px,calc(100% - 24px));background:var(--sf);border:1px solid var(--gr);border-radius:8px;padding:10px 12px;font-size:13.5px}#pezzo b{display:block;font-size:14.5px}#legp{position:absolute;right:12px;top:12px;font-size:12px;background:var(--sf);border:1px solid var(--gr);border-radius:8px;padding:8px 10px;max-width:220px}#legp i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#0533b8,#9e9e9e,#b80b0c);margin:4px 0}
+.quota{position:absolute;left:0;top:0;background:var(--s1);color:#fff;font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:5px;pointer-events:none;white-space:nowrap}
+.due{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.chip{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--k)}
+#pianta{width:100%;touch-action:none;user-select:none}#pianta .ogg{cursor:grab}#pianta text{pointer-events:none}.vu{height:10px;border-radius:5px;background:var(--gr);overflow:hidden}.vu i{display:block;height:100%;width:0;background:var(--s1)}
+.seg{display:inline-flex;border:1px solid var(--ax);border-radius:8px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;border-radius:0;min-height:38px}.seg button[aria-pressed=true]{background:var(--s1);color:#fff}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}#ctl{position:static;max-height:none;order:2}.due{grid-template-columns:minmax(0,1fr)}#scena{height:56vh}header{padding:10px 12px}nav{order:3;width:100%}}
+@media(prefers-reduced-motion:no-preference){nav button,.bar button{transition:background .15s}}
+</style></head><body>
+<header><h1>Cassa CSX15: gemello digitale</h1><nav role="tablist" aria-label="Sezioni"><button role="tab" data-t="esplora" aria-selected="true">Esplora</button><button role="tab" data-t="misure" aria-selected="false">Misure</button><button role="tab" data-t="confronta" aria-selected="false">Confronta</button><button role="tab" data-t="stanza" aria-selected="false">Stanza</button><button role="tab" data-t="ascolta" aria-selected="false">Ascolta</button></nav>
+<button id="annulla" disabled>Annulla</button><button id="ripeti" disabled>Ripeti</button><button id="reset">Torna al progetto</button><button id="salva">Salva</button><label class="file">Apri<input type="file" id="apri" accept=".json"></label></header>
+<main><aside id="ctl" aria-label="Parametri"></aside><div>
+<div id="t_esplora">
+<div class="card" id="palco"><div class="bar" id="viste"><span class="et">Vista</span></div><div id="scena"><div id="pezzo" hidden></div><div id="legp" hidden><span>Pressione dentro la cassa (progetto 4.2)</span><i></i><span style="display:flex;justify-content:space-between"><span>meno</span><span>più</span></span></div></div>
+<div class="bar" id="stru"></div>
+<div id="onda"><button id="play" aria-pressed="true">Ferma</button><input type="range" id="fr" min="0" max="1000" aria-label="Frequenza"><span class="fq" id="frt"></span><div id="let"></div></div></div>
+<div class="card" id="esito" aria-live="polite"></div>
+<div class="card" id="num"></div>
+<div id="gr"></div>
+<section class="card"><h2>Se cambiassi solo una cosa</h2><p class="n">Tutto il resto resta come nei cursori. In grassetto la configurazione attuale. I massimi sono in dB a 1 metro.</p><div class="g2"><div class="sc" id="tv"></div><div class="sc" id="tm"></div></div></section>
+<section class="card"><details><summary>Tabella dei valori</summary><div class="sc" id="tab"></div></details>
+<details><summary>Quanto fidarsi</summary><ul class="n"><li>I bassi, fino a circa 200-300 Hz, sono calcolati con lo stesso modello del progetto. Una correzione ricavata dalla simulazione 3D fa coincidere la configurazione di partenza con il PDF.</li><li>La correzione vale per questa forma. Allontanandosi molto da 73 litri o da 233 mm di mensola i numeri diventano indicativi.</li><li>Sopra i 300 Hz contano forma interna, fonoassorbente e acuti: qui non sono calcolati. Con la mensola fuori da circa 222-258 mm aumentano le irregolarità tra 300 e 700 Hz.</li><li>Il livello massimo è per toni singoli, a 1 metro. Con la musica il livello medio è più basso.</li><li>Nel modello 3D il volume cambia solo allungando il retro. La pressione colorata è quella della cassa di progetto e non segue i cursori.</li><li>L'altoparlante 3D è ricostruito dalle quote della scheda e dalle foto: le misure che la scheda non riporta sono stimate, e l'interno del magnete è uno schema.</li><li>Tutto gira su questo computer: nessun dato viene inviato.</li></ul></details></section></div>
+<div id="t_misure" hidden>
+/*MISURE*/
+</div>
+<div id="t_confronta" hidden><div class="card"><h2>Confronta configurazioni</h2><p class="n">Blocca fino a tre configurazioni, poi continua a muovere i cursori: i grafici le mostrano insieme.</p><div class="bt"><button class="p" id="fissa">Blocca quella attuale</button></div><div class="sc" id="tc"></div></div><div id="grc" class="due" style="margin-top:16px"></div></div>
+<div id="t_stanza" hidden><div class="due"><div class="card"><h2>La stanza vista dall'alto</h2><p class="n">Trascina la cassa e il punto di ascolto. I colori mostrano il livello a <b id="sf"></b>, all'altezza dell'orecchio.</p><svg id="pianta" role="img" aria-label="Pianta della stanza con cassa e punto di ascolto"></svg><div class="bt"><button class="p" id="cerca">Trova la posizione migliore per la cassa</button></div><div class="ris" id="rs" aria-live="polite"></div></div>
+<div class="card" id="cst"><h2>Misure</h2></div></div><div id="grs" style="margin-top:16px"></div><section class="card"><h2>Risonanze principali della stanza</h2><div class="sc" id="tr"></div><p class="n">Il calcolo vale per una stanza rettangolare con pareti rigide, tra 25 e 200 Hz. Mobili, porte e pareti leggere cambiano i dettagli: usalo per scegliere tra posizioni, non come misura.</p></section></div>
+<div id="t_ascolta" hidden><div class="card"><h2>Ascolta la differenza</h2><p class="n">Usa cuffie buone o casse che scendono in basso: gli altoparlanti di telefono e portatile non riproducono i 40-60 Hz. Cambia il timbro dei bassi, non il volume reale.</p>
+<div class="bt" id="suoni"></div><div class="bt"><label class="file">Usa un mio brano<input type="file" id="brano" accept="audio/*"></label><span class="n" id="nb"></span></div>
+<div class="seg" id="ab" role="group" aria-label="Versione da ascoltare"></div>
+<div class="bt"><button class="p" id="suona">Avvia</button><label style="display:flex;gap:8px;align-items:center;font-size:14px">Volume <input type="range" id="volu" min="0" max="100" value="45"></label></div><div class="vu" aria-hidden="true"><i id="vui"></i></div></div>
+<section class="card"><h2>Quanto forte può suonare questo brano</h2><p class="n">Stima fatta sul suono scelto, con i filtri e il limitatore attuali: fin dove si può alzare prima che il cono superi la corsa o l'amplificatore arrivi al limite.</p><button id="stima">Calcola</button><div class="ris" id="rq" aria-live="polite"></div></section>
+<section class="card"><p class="n" style="margin:0">Sopra i 300 Hz il suono passa invariato, perché lì il gemello non calcola. Mancano anche distorsione e diffusione nella stanza: è un confronto sui bassi, non l'ascolto della cassa finita.</p></section></div>
+</div></main>

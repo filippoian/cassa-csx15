@@ -24,13 +24,20 @@ Cassa a gamma intera per il coassiale da 15" Master Audio CSX15, da usare da sol
 | `Cassa-CSX15-v4.2-finale.f3d` / `.step` | Modello 3D della cassa finita |
 | `Cassa-CSX15-v4.2-pannelli-da-tagliare.step` | Pezzi separati, prima della stondatura |
 | `pacchetto-falegname/` | DXF, sagome 1:1, scheda di taglio e richiesta di preventivo |
-| `gemello-digitale/` | Pagina interattiva da aprire nel browser: prova modifiche, inserisci le misure, calcola di quanto accorciare la mensola |
+| `gemello-digitale/` | Pagina interattiva da aprire nel browser, anche senza rete: modello 3D animato e smontabile, modifiche e suggerimenti, confronto tra configurazioni, prova in stanza, ascolto, misure |
+| `altoparlante/` | Il CSX15 ricostruito in 3D (`.step`, `.glb`), la cassa completa per Fusion 360 e gli script |
 | `realta-aumentata/` | Modelli per vedere la cassa nella stanza con iPhone e Android |
 | `render/` | Immagini realistiche |
 | `simulazione-3D/` | Script di calcolo e, in `dati/`, i risultati |
 | `sorgenti-pdf/` | Script che genera il PDF |
 | [Pagina del produttore](https://www.masteraudionline.com/Prodotto/csx15/) | Scheda originale dell'altoparlante, non inclusa qui |
 | `versioni-precedenti/` | Versioni superate, da non usare per tagliare |
+
+## L'altoparlante in 3D
+
+![Altoparlante visto da dietro](render/altoparlante-dietro.png)
+
+È una ricostruzione non ufficiale: rispetta le quote della scheda e ricava le altre dalle foto del prodotto. L'interno del magnete è uno schema. Prima di forare vale la misura sull'altoparlante vero. Master Audio e CSX15 sono nomi del produttore, che non è coinvolto in questo progetto.
 
 ## Prima di tagliare il legno
 
